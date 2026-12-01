@@ -25,7 +25,7 @@
 
   /* ── API config ────────────────────────────────────────────── */
   var GENSPARK_API   = 'https://api.genspark.ai/v1/chat/completions';
-  var GENSPARK_KEY   = 'gsk-eyJjb2dlbl9pZCI6ImRkZjcxNGRmLTk2MTQtNDllNy1hNTU5LTM4MDJkYjg1MzM5YiIsImtleV9pZCI6Ijk4ODVkNzA3LWYxMGMtNDYzMS1hODEzLTBjMjE4OTlhMWM2ZiIsImN0aW1lIjoxNzc0NTEzNzEwLCJjbGF1ZGVfYmlnX21vZGVsIjpudWxsLCJjbGF1ZGVfbWlkZGxlX21vZGVsIjpudWxsLCJjbGF1ZGVfc21hbGxfbW9kZWwiOm51bGx9fJJgn8fmQ_0gI3Y6WqcKzMDez3SEnXlki-vvE7Mbohkw';
+  var GENSPARK_KEY   = '';
   var GENSPARK_MODEL = 'genspark-auto';
 
   /* ── Client-side cache ─────────────────────────────────────── */

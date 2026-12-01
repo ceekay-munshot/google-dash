@@ -3,7 +3,7 @@
  * Route: POST /api/ai-summary
  */
 
-const GENSPARK_KEY = 'gsk-eyJjb2dlbl9pZCI6ImRkZjcxNGRmLTk2MTQtNDllNy1hNTU5LTM4MDJkYjg1MzM5YiIsImtleV9pZCI6Ijk4ODVkNzA3LWYxMGMtNDYzMS1hODEzLTBjMjE4OTlhMWM2ZiIsImN0aW1lIjoxNzc0NTEzNzEwLCJjbGF1ZGVfYmlnX21vZGVsIjpudWxsLCJjbGF1ZGVfbWlkZGxlX21vZGVsIjpudWxsLCJjbGF1ZGVfc21hbGxfbW9kZWwiOm51bGx9fJJgn8fmQ_0gI3Y6WqcKzMDez3SEnXlki-vvE7Mbohkw';
+// GENSPARK_KEY is read at runtime from the environment (set it as a Cloudflare secret named GENSPARK_KEY).
 
 const CORS = {
   'Access-Control-Allow-Origin':  '*',
@@ -15,7 +15,7 @@ export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS });
 }
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
   try {
     const body = await request.json().catch(() => ({}));
     const { filing, orModels, botTraffic, trends, generatedAt } = body;
@@ -45,7 +45,7 @@ export async function onRequestPost({ request }) {
           method:  'POST',
           headers: {
             'Content-Type':  'application/json',
-            'Authorization': 'Bearer ' + GENSPARK_KEY,
+            'Authorization': 'Bearer ' + (env.GENSPARK_KEY || ''),
           },
           body: JSON.stringify({
             model:       'genspark-auto',
