@@ -1,14 +1,13 @@
 'use strict';
 
 /* =============================================================================
-   CLOUDFLARE RADAR CLIENT — direct browser calls to api.cloudflare.com
-   No server-side proxy needed. Token is read-only/public Radar scope.
+   CLOUDFLARE RADAR CLIENT — calls the server proxy at /api/radar/*
+   The Radar API token is held server-side (Pages secret), never in the browser.
    ============================================================================= */
 
 (function (global) {
 
-  var RADAR_BASE  = 'https://api.cloudflare.com/client/v4/radar';
-  var RADAR_TOKEN = 'cfut_k2KZDeJMxFczw6PSshmHev0KfhVboD1L8PaKFn9Y90c91c95';
+  var RADAR_BASE  = '/api/radar';
   var CACHE_TTL   = 5 * 60 * 1000; // 5 min
   var _cache = {};
 
@@ -26,7 +25,7 @@
 
     return fetch(url, {
       method:  'GET',
-      headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + RADAR_TOKEN }
+      headers: { 'Accept': 'application/json' }
     })
     .then(function(res) { return res.json().then(function(body) { return { httpOk: res.ok, status: res.status, body: body }; }); })
     .then(function(r) {

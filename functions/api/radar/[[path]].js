@@ -13,14 +13,14 @@
 
 const RADAR_BASE = 'https://api.cloudflare.com/client/v4/radar';
 
-// Fallback token (used when env var is not set)
-const RADAR_TOKEN_FALLBACK = 'cfut_k2KZDeJMxFczw6PSshmHev0KfhVboD1L8PaKFn9Y90c91c95';
+// The Radar API token comes only from the environment
+// (Cloudflare Pages secret CLOUDFLARE_RADAR_API_TOKEN).
 
 // How long the CDN / browser may cache a successful response (5 min)
 const CACHE_SECONDS = 300;
 
 export async function onRequestGet({ request, env }) {
-  const token = (env && env.CLOUDFLARE_RADAR_API_TOKEN) || RADAR_TOKEN_FALLBACK;
+  const token = env && env.CLOUDFLARE_RADAR_API_TOKEN;
 
   if (!token) {
     return jsonResponse({

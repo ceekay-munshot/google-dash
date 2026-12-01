@@ -2,14 +2,11 @@
 
 /* =============================================================================
    GOOGLE TRENDS CLIENT
-   Fetches via Firecrawl scrape API directly from browser.
-   Firecrawl allows browser CORS calls with API key.
+   Fetches via the server proxy /api/trends (Firecrawl key stays server-side).
    ============================================================================= */
 
 (function (global) {
 
-  var FC_KEY   = 'fc-203d41c5b1984cdabee2a7564572efea';
-  var FC_BASE  = 'https://api.firecrawl.dev/v1/scrape';
   var TERMS    = ['Gemini AI', 'ChatGPT', 'Claude AI', 'Perplexity', 'Copilot'];
   var CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours
   var _cache   = {};
@@ -24,15 +21,7 @@
     }
     if (_fetching[windowKey]) return _fetching[windowKey];
 
-    var gtDate = windowKey === '3m' ? 'today 3-m' : 'today 12-m';
-    var gtUrl  = 'https://trends.google.com/trends/explore?q=' +
-      encodeURIComponent(TERMS.join(',')) + '&date=' + encodeURIComponent(gtDate);
-
-    var p = fetch(FC_BASE, {
-      method:  'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + FC_KEY },
-      body: JSON.stringify({ url: gtUrl, formats: ['markdown'], onlyMainContent: true, waitFor: 3000 })
-    })
+    var p = fetch('/api/trends?window=' + encodeURIComponent(windowKey), { method: 'GET' })
     .then(function(r) { return r.json(); })
     .then(function(resp) {
       delete _fetching[windowKey];
