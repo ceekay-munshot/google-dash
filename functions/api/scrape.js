@@ -8,7 +8,7 @@
  */
 
 // Firecrawl key is read from the Pages env (secret) at request time — never hardcoded.
-const FIRECRAWL_BASE = 'https://api.firecrawl.dev/v1';
+const FIRECRAWL_BASE = 'https://api.firecrawl.dev/v2';
 
 export async function onRequestPost({ request, env }) {
   const FIRECRAWL_API_KEY = env?.FIRECRAWL_API_KEY;
@@ -30,7 +30,8 @@ export async function onRequestPost({ request, env }) {
   const payload = {
     url:             body.url,
     formats:         body.formats         || ['markdown'],
-    onlyMainContent: body.onlyMainContent !== undefined ? body.onlyMainContent : true
+    onlyMainContent: body.onlyMainContent !== undefined ? body.onlyMainContent : true,
+    maxAge:          0   // v2 defaults to a 2-day cache; 0 keeps v1's always-fresh behaviour
   };
 
   try {

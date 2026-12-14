@@ -201,7 +201,7 @@ async function firecrawlScrape(env, url) {
   try {
     const key = env?.FIRECRAWL_API_KEY;
     if (!key) return null;
-    const r = await fetch('https://api.firecrawl.dev/v1/scrape', {
+    const r = await fetch('https://api.firecrawl.dev/v2/scrape', {
       method: 'POST',
       headers: {
         'Content-Type':  'application/json',
@@ -212,6 +212,7 @@ async function firecrawlScrape(env, url) {
         formats:         ['markdown'],
         onlyMainContent: true,
         timeout:         25000,
+        maxAge:          0,   // v2 defaults to a 2-day cache; 0 keeps v1's always-fresh behaviour
       }),
     });
     const d = await r.json();

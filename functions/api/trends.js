@@ -7,7 +7,7 @@
  * (js/trends-client.js) calls this endpoint and parses the returned markdown.
  */
 
-const FC_BASE = 'https://api.firecrawl.dev/v1/scrape';
+const FC_BASE = 'https://api.firecrawl.dev/v2/scrape';
 const TERMS   = ['Gemini AI', 'ChatGPT', 'Claude AI', 'Perplexity', 'Copilot'];
 
 export async function onRequestGet({ request, env }) {
@@ -26,7 +26,7 @@ export async function onRequestGet({ request, env }) {
     const r = await fetch(FC_BASE, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-      body: JSON.stringify({ url: gtUrl, formats: ['markdown'], onlyMainContent: true, waitFor: 3000 })
+      body: JSON.stringify({ url: gtUrl, formats: ['markdown'], onlyMainContent: true, waitFor: 3000, maxAge: 0 })
     });
     const data = await r.json();
     return json(data, 200);
